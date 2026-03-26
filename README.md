@@ -1,36 +1,96 @@
-# DarkTorch: Code Visualization & Notes
+# 🔦 Dark-Torch
 
-[![CI](https://github.com/DerJanniku/Dark-Torch/actions/workflows/ci.yml/badge.svg)](https://github.com/DerJanniku/Dark-Torch/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![GitHub release (latest by date)](https://img.shields.io/github/v/release/DerJanniku/Dark-Torch)](https://github.com/DerJanniku/Dark-Torch/releases)
+[![Python CI](https://github.com/DerJanniku/Dark-Torch/actions/workflows/python-ci.yml/badge.svg)](https://github.com/DerJanniku/Dark-Torch/actions)
+[![React CI](https://github.com/DerJanniku/Dark-Torch/actions/workflows/frontend-ci.yml/badge.svg)](https://github.com/DerJanniku/Dark-Torch/actions)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Docker](https://img.shields.io/badge/Platform-Docker-blue?logo=docker)](docker-compose.yml)
 
-DarkTorch is a powerful developer tool designed to bridge the gap between code structure and developer knowledge. It visualizes your Python project's dependency graph and allows you to attach persistent notes to specific files directly within the visualization.
+**Illuminate your codebase. A specialized tool for architectural visualization and context-aware project management.**
 
-## Key Features
+Dark-Torch bridge the gap between abstract source code and human understanding. It analyzes file connections, visualizes dependencies in a graph, and allows developers to attach contextual notes directly to specific project modules.
 
-- **Interactive Dependency Graph**: Automatically scans your Python project to build a visual graph of file dependencies using Cytoscape.js.
-- **Project Management Dashboard**: Easily manage multiple projects. Import directly from GitHub (public or private), sync changes with a single click, and delete projects when done.
-- **Integrated Note-Taking**: Click on any file node to open a dedicated panel where you can write and save notes. Notes are persisted in a SQLite database.
-- **AI Code Helper**: Ask questions about your code directly in the interface. The built-in AI service (simulated) provides context-aware answers based on file content.
-- **Dark Mode UI**: A sleek, developer-friendly dark theme inspired by modern IDEs.
-- **Containerized Architecture**: Fully dockerized backend and frontend for consistent deployment.
+---
 
-## Screenshots
+## 🏗 System Architecture
 
-![Dashboard Preview](assets/dashboard_preview.png)
-*Project Dashboard with GitHub Import and Sync*
+Dark-Torch follows a microservice-oriented design to separate intensive code analysis from the interactive user experience.
 
-![Visualization Preview](assets/visualization_preview.png)
-*Interactive Dependency Graph Visualization*
+```mermaid
+graph TD
+    subgraph Frontend
+        UI[React / Vite Dashboard]
+        Graph[Visualization Engine]
+    end
+    subgraph Backend
+        API[FastAPI Service]
+        Analy[AST / Git Analyzer]
+        AI[AI Context Service]
+    end
+    DB[(SQLite / PostgreSQL)]
+    
+    UI <--> API
+    API --> Analy
+    API <--> DB
+    Analy --> AI
+```
 
-## Technology Stack
+### Key Technical Pillars:
+- **Structural Analysis:** Utilizes AST (Abstract Syntax Tree) parsing to identify logical links between modules.
+- **Git Intelligence:** Hooks into local and remote repositories to track architectural evolution.
+- **Dynamic Visualization:** Interactive force-directed graphs for deep-dive code exploration.
 
-- **Backend**: Python 3.11, FastAPI, SQLite
-- **Frontend**: React, TypeScript, Cytoscape.js, Vite
-- **Infrastructure**: Docker, Docker Compose, Nginx
+---
 
-## Quick Start
+## ✨ Features
 
-1. Clone the repository.
-2. Run `docker-compose up --build`.
-3. Open `http://localhost:80` to view the app.
+- **🚀 Automated Code Mapping:** Import any Git repository and generate a structural map in seconds.
+- **📝 Contextual Notes:** Persistent, node-level documentation that stays with your code.
+- **🔎 Deep Dependency Inspection:** Uncover hidden circular dependencies and complex module coupling.
+- **🔒 Private by Design:** Runs entirely in Docker. Your proprietary code never leaves your infrastructure.
+- **🤖 AI-Ready Logic:** Integrated hooks for future LLM-based architectural advice.
+
+---
+
+## 🛠 Tech Stack
+
+| Component | Technologies |
+|---|---|
+| **Frontend** | React 18, TypeScript, Vite, D3.js / Cytoscape |
+| **Backend** | Python 3.11+, FastAPI, Pydantic |
+| **Analysis** | LibCST, GitPython |
+| **Infrastructure** | Docker, Docker Compose, Nginx |
+
+---
+
+## 🚀 Getting Started
+
+### Quick Launch (Docker)
+```bash
+# Clone the repository
+git clone https://github.com/DerJanniku/Dark-Torch.git
+cd Dark-Torch
+
+# Start services
+docker-compose up --build
+```
+
+Access the dashboard at `http://localhost:80` (or as configured in `nginx.conf`).
+
+---
+
+## 🤝 Professional Standards
+
+We maintain a high bar for code quality and collaboration. 
+
+- **Testing:** Every core logic update requires a passing suite of `pytest` and `vitest` checks.
+- **Documentation:** All architectural changes must be reflected in the internal Wiki.
+- **Branching:** We utilize strict PR-based workflows for all feature updates.
+
+Interested in helping? Read our [Contributing Guide](CONTRIBUTING.md).
+
+---
+
+<p align="center">
+  <b>Designed and engineered by DerJanniku</b><br>
+  <i>Empowering developers to understand the complex.</i>
+</p>
